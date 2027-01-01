@@ -1,0 +1,1214 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>For Fiza — Your Little Corner of 2027 💙</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Cormorant Garamond (elegant serif), Nunito (clean rounded), Caveat (handwritten) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Nunito:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            midnight: '#080e24',
+            deepnight: '#0e193a',
+            twilight: '#182854',
+            powder: '#a8c8f0',
+            icy: '#dcebfa',
+            lavender: '#cbbbe9',
+            warmwhite: '#f7f8fc',
+          },
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            sans: ['"Nunito"', 'system-ui', 'sans-serif'],
+            hand: ['"Caveat"', 'cursive'],
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    :root {
+      --bg-dark: #080e24;
+      --bg-mid: #101b3d;
+      --accent-blue: #9bc2f4;
+      --accent-ice: #dcebfa;
+      --accent-lav: #c9b6e4;
+      --warm-white: #f7f8fc;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg-dark);
+      color: var(--warm-white);
+      font-family: 'Nunito', sans-serif;
+      overflow-x: hidden;
+      min-height: 100vh;
+    }
+
+    /* Layered dreamy gradient backdrop */
+    .dream-bg {
+      position: fixed;
+      inset: 0;
+      z-index: -3;
+      background:
+        radial-gradient(circle at 15% 15%, rgba(168, 200, 240, 0.16) 0%, transparent 45%),
+        radial-gradient(circle at 85% 25%, rgba(203, 187, 233, 0.15) 0%, transparent 42%),
+        radial-gradient(circle at 50% 60%, rgba(45, 76, 138, 0.25) 0%, transparent 55%),
+        radial-gradient(circle at 20% 85%, rgba(203, 187, 233, 0.12) 0%, transparent 45%),
+        linear-gradient(180deg, #070d20 0%, #0d1736 35%, #122048 70%, #091128 100%);
+    }
+
+    /* Blurred glowing light orbs */
+    .orb {
+      position: fixed;
+      border-radius: 50%;
+      filter: blur(75px);
+      z-index: -2;
+      pointer-events: none;
+      opacity: 0.45;
+      animation: floatOrb 18s ease-in-out infinite alternate;
+    }
+    .orb-1 { width: 320px; height: 320px; background: #6b9be2; top: -60px; left: -80px; animation-duration: 20s; }
+    .orb-2 { width: 280px; height: 280px; background: #b49be0; top: 38%; right: -90px; animation-duration: 24s; animation-delay: -5s; }
+    .orb-3 { width: 360px; height: 360px; background: #7fb2f0; bottom: -100px; left: 10%; animation-duration: 26s; animation-delay: -9s; }
+
+    @keyframes floatOrb {
+      0% { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(30px, -40px) scale(1.12); }
+    }
+
+    /* Glassmorphism surface */
+    .glass-card {
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.085), rgba(203, 187, 233, 0.04));
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(220, 235, 250, 0.16);
+      box-shadow:
+        0 20px 50px rgba(3, 7, 20, 0.45),
+        inset 0 1px 0 rgba(255, 255, 255, 0.14);
+    }
+
+    .glass-soft {
+      background: rgba(255, 255, 255, 0.05);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(220, 235, 250, 0.12);
+    }
+
+    /* Scroll reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1), transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Opening text lines */
+    .intro-line {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 1.1s ease, transform 1.1s ease;
+    }
+    .intro-line.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Floating animations */
+    @keyframes gentleFloat {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-10px) rotate(2deg); }
+    }
+    .float-slow { animation: gentleFloat 5s ease-in-out infinite; }
+    .float-delay { animation: gentleFloat 6s ease-in-out infinite 1.5s; }
+    .float-delay-2 { animation: gentleFloat 7s ease-in-out infinite 3s; }
+
+    /* Warm glowing pulse for Promise section */
+    @keyframes heartGlow {
+      0%, 100% { transform: scale(1); opacity: 0.55; }
+      50% { transform: scale(1.12); opacity: 0.85; }
+    }
+    .promise-glow {
+      animation: heartGlow 4.5s ease-in-out infinite;
+    }
+
+    /* Envelope interaction */
+    .envelope-container {
+      perspective: 1200px;
+    }
+    .envelope-flap {
+      transform-origin: top center;
+      transition: transform 0.8s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .envelope-open .envelope-flap {
+      transform: rotateX(180deg);
+      z-index: 0;
+    }
+    .letter-paper {
+      background: linear-gradient(180deg, #faf7f2 0%, #f2ecf6 100%);
+      color: #1f2842;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+      transform-origin: top center;
+      transition: all 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .letter-hidden {
+      max-height: 0;
+      opacity: 0;
+      padding-top: 0;
+      padding-bottom: 0;
+      overflow: hidden;
+      transform: translateY(-16px) scale(0.97);
+    }
+    .letter-visible {
+      max-height: 2200px;
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+
+    /* 3D Flip Cards for Little Reminders */
+    .flip-card {
+      perspective: 1000px;
+      cursor: pointer;
+    }
+    .flip-inner {
+      position: relative;
+      width: 100%;
+      height: 155px;
+      transition: transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+      transform-style: preserve-3d;
+    }
+    .flip-card.flipped .flip-inner {
+      transform: rotateY(180deg);
+    }
+    .flip-front, .flip-back {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      border-radius: 1.25rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 1.15rem;
+      text-align: center;
+    }
+    .flip-back {
+      transform: rotateY(180deg);
+      background: linear-gradient(145deg, rgba(168, 200, 240, 0.24), rgba(203, 187, 233, 0.22));
+      border: 1px solid rgba(220, 235, 250, 0.42);
+      box-shadow: 0 12px 30px rgba(120, 165, 230, 0.2);
+    }
+
+    /* Plushie animations */
+    @keyframes plushieBreath {
+      0%, 100% { transform: scaleY(1) scaleX(1) translateY(0); }
+      50% { transform: scaleY(1.03) scaleX(0.985) translateY(-3px); }
+    }
+    @keyframes plushieHug {
+      0% { transform: scale(1); }
+      25% { transform: scale(1.09, 0.94) translateY(4px); }
+      50% { transform: scale(0.96, 1.08) translateY(-8px); }
+      75% { transform: scale(1.04, 0.97) translateY(2px); }
+      100% { transform: scale(1); }
+    }
+    @keyframes blink {
+      0%, 92%, 100% { transform: scaleY(1); }
+      96% { transform: scaleY(0.12); }
+    }
+    .plushie-idle {
+      animation: plushieBreath 3.6s ease-in-out infinite;
+      transform-origin: bottom center;
+    }
+    .plushie-hugging {
+      animation: plushieHug 0.85s ease-in-out;
+    }
+    .plushie-eye {
+      transform-origin: center;
+      animation: blink 4.2s infinite;
+    }
+    .arm-left, .arm-right {
+      transition: transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
+      transform-origin: center;
+    }
+    .plushie-hugging .arm-left {
+      transform: translate(18px, -4px) rotate(48deg);
+    }
+    .plushie-hugging .arm-right {
+      transform: translate(-18px, -4px) rotate(-48deg);
+    }
+
+    /* Floating hearts from plushie */
+    @keyframes floatHeartUp {
+      0% { transform: translate(0, 0) scale(0.6); opacity: 1; }
+      100% { transform: translate(var(--dx), -130px) scale(1.25); opacity: 0; }
+    }
+    .floating-heart {
+      position: fixed;
+      pointer-events: none;
+      z-index: 60;
+      animation: floatHeartUp 1.8s ease-out forwards;
+    }
+
+    /* Wish stars */
+    .wish-bubble {
+      transition: all 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .wish-bubble.opened {
+      background: linear-gradient(145deg, rgba(168, 200, 240, 0.25), rgba(203, 187, 233, 0.22));
+      border-color: rgba(220, 235, 250, 0.5);
+      box-shadow: 0 0 26px rgba(168, 200, 240, 0.28);
+    }
+
+    /* Progress bar */
+    #scrollProgress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 3px;
+      width: 0%;
+      z-index: 100;
+      background: linear-gradient(90deg, #a8c8f0, #cbbbe9, #dcebfa);
+      box-shadow: 0 0 12px rgba(168, 200, 240, 0.8);
+      transition: width 0.1s linear;
+    }
+
+    /* Subtle cursor / tap sparkle */
+    .cursor-sparkle {
+      position: fixed;
+      pointer-events: none;
+      z-index: 90;
+      font-size: 12px;
+      animation: sparkleFade 1s ease-out forwards;
+    }
+    @keyframes sparkleFade {
+      0% { opacity: 0.85; transform: translate(-50%, -50%) scale(1); }
+      100% { opacity: 0; transform: translate(-50%, -85%) scale(0.4); }
+    }
+
+    /* Canvas for ambient stars & confetti */
+    #ambientCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: -1;
+      pointer-events: none;
+    }
+    #celebrationCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 70;
+      pointer-events: none;
+    }
+
+    /* Soft text shimmer */
+    .shimmer-text {
+      background: linear-gradient(90deg, #dcebfa 0%, #cbbbe9 40%, #f7f8fc 60%, #a8c8f0 100%);
+      background-size: 220% auto;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: shimmer 6s linear infinite;
+    }
+    @keyframes shimmer {
+      to { background-position: 220% center; }
+    }
+
+    /* Discreet scrollbar */
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: #080e24; }
+    ::-webkit-scrollbar-thumb { background: rgba(168, 200, 240, 0.35); border-radius: 999px; }
+  </style>
+<style>
+/* Styles for the starter page. They only apply to its own classes. */
+.hello-page {
+  margin: 0;
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  background: #f5f2ed;
+  color: #1b1817;
+}
+
+.hello-card {
+  max-width: 28rem;
+  margin: 1.5rem;
+  padding: 2rem;
+  border-radius: 16px;
+  background: #fff;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.08);
+}
+
+.hello-card h1 {
+  margin-top: 0;
+  color: #c2560c;
+}
+
+.hello-card button {
+  padding: 0.6rem 1.2rem;
+  border: 0;
+  border-radius: 8px;
+  background: #fe9615;
+  color: #1b1817;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+</style>
+</head>
+<body class="antialiased selection:bg-powder/30 selection:text-warmwhite">
+
+  <!-- Dreamy Background Layers -->
+  <div class="dream-bg"></div>
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+  <div class="orb orb-3"></div>
+  <canvas id="ambientCanvas"></canvas>
+  <canvas id="celebrationCanvas"></canvas>
+
+  <!-- Scroll Progress Indicator -->
+  <div id="scrollProgress"></div>
+
+  <!-- Discreet Floating Sound Toggle (No autoplay) -->
+  <button id="soundToggle" aria-label="Toggle soft ambient chime"
+    class="fixed top-4 right-4 z-50 glass-soft rounded-full px-3.5 py-2 flex items-center gap-2 text-xs text-icy/90 hover:bg-white/10 transition active:scale-95">
+    <span id="soundIcon">🔇</span>
+    <span id="soundLabel" class="hidden sm:inline font-medium tracking-wide">Soft chime off</span>
+  </button>
+
+  <!-- Little Corner Exploration Pill -->
+  <div id="progressPill" class="fixed bottom-4 left-1/2 -translate-x-1/2 z-40 glass-soft rounded-full px-4 py-1.5 text-[11px] text-icy/80 tracking-wide transition-opacity duration-500 opacity-0 pointer-events-none flex items-center gap-2">
+    <span class="w-1.5 h-1.5 rounded-full bg-powder animate-pulse"></span>
+    <span id="progressText">0% explored</span>
+  </div>
+
+  <!-- ==================== 1. CINEMATIC OPENING SCENE ==================== -->
+  <section id="opening" class="fixed inset-0 z-50 flex flex-col items-center justify-center px-6 text-center transition-all duration-1000"
+    style="background: radial-gradient(circle at 50% 45%, #16244f 0%, #091128 65%, #060b1c 100%);">
+    <div class="absolute inset-0 pointer-events-none overflow-hidden">
+      <div class="absolute top-1/4 left-1/4 w-64 h-64 bg-powder/10 rounded-full blur-3xl"></div>
+      <div class="absolute bottom-1/4 right-1/4 w-64 h-64 bg-lavender/10 rounded-full blur-3xl"></div>
+    </div>
+
+    <div class="relative max-w-lg mx-auto space-y-6">
+      <div class="intro-line font-serif text-4xl sm:text-5xl md:text-6xl font-medium tracking-wide text-icy" id="line1">
+        Hey, Fiza... <span class="inline-block animate-pulse">💙</span>
+      </div>
+
+      <p class="intro-line text-base sm:text-lg text-powder/90 font-light leading-relaxed" id="line2">
+        Before this year begins, there's something I want you to know.
+      </p>
+
+      <div class="intro-line pt-2" id="line3">
+        <p class="font-serif italic text-2xl sm:text-3xl shimmer-text">
+          Welcome to your little corner of 2027.
+        </p>
+      </div>
+
+      <div class="intro-line pt-6" id="enterBtnWrap">
+        <button id="enterBtn"
+          class="group relative inline-flex items-center gap-2.5 px-8 py-3.5 rounded-full bg-gradient-to-r from-powder/25 via-lavender/25 to-powder/25 border border-icy/35 text-warmwhite font-medium tracking-wide shadow-[0_0_30px_rgba(168,200,240,0.28)] hover:shadow-[0_0_40px_rgba(168,200,240,0.45)] hover:scale-[1.03] active:scale-95 transition-all duration-300">
+          <span>Open your letter</span>
+          <span class="transition-transform duration-300 group-hover:translate-x-1">→</span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== MAIN EXPERIENCE ==================== -->
+  <main id="mainContent" class="relative z-10 w-full max-w-2xl mx-auto px-5 sm:px-6 pb-28 pt-20 space-y-24 sm:space-y-32 opacity-0 transition-opacity duration-1000">
+
+    <!-- SECTION 2: Hero / Welcome Banner -->
+    <header class="text-center pt-6 sm:pt-12 space-y-5 reveal">
+      <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full glass-soft text-xs tracking-widest uppercase text-powder/90">
+        <span>✨</span>
+        <span>January 1, 2027</span>
+        <span>✨</span>
+      </div>
+      <h1 class="font-serif text-4xl sm:text-6xl font-semibold leading-tight shimmer-text">
+        Happy New Year,<br />my Fiza
+      </h1>
+      <p class="text-icy/80 text-sm sm:text-base max-w-md mx-auto leading-relaxed font-light">
+        Take a slow breath, get cozy, and scroll gently through this little space made just for you.
+      </p>
+      <div class="pt-4 flex justify-center">
+        <div class="w-px h-14 bg-gradient-to-b from-powder/60 to-transparent"></div>
+      </div>
+    </header>
+
+    <!-- SECTION 3: A new year, and my wishes for you -->
+    <section id="wishes-intro" class="reveal">
+      <div class="glass-card rounded-3xl p-7 sm:p-10 relative overflow-hidden">
+        <div class="absolute -top-12 -right-12 w-36 h-36 bg-powder/15 rounded-full blur-2xl pointer-events-none"></div>
+        <div class="absolute -bottom-10 -left-10 w-32 h-32 bg-lavender/15 rounded-full blur-2xl pointer-events-none"></div>
+
+        <p class="text-xs uppercase tracking-[0.22em] text-powder/80 mb-3">A New Year Note</p>
+        <h2 class="font-serif text-3xl sm:text-4xl font-semibold text-icy leading-snug mb-6">
+          Here's to you, my favourite person.
+        </h2>
+
+        <div class="space-y-4 text-warmwhite/90 text-[15.5px] sm:text-[16.5px] leading-[1.85] font-light">
+          <p>
+            Fiza, I genuinely hope 2027 turns out to be one of the most beautiful years of your life.
+          </p>
+          <p>
+            I hope you experience happiness in ways you never expected. I hope you get opportunities that make you excited, moments that make you proud, and memories that you'll look back on with the biggest smile.
+          </p>
+          <p>
+            I hope this year is gentle with you. I hope it gives you more reasons to laugh, more reasons to believe in yourself, and more moments where you realise just how amazing you are.
+          </p>
+          <p class="text-icy font-normal">
+            You deserve so many beautiful things, and I genuinely wish every single one of them for you.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 4: Your university journey -->
+    <section id="university" class="reveal">
+      <div class="glass-card rounded-3xl p-7 sm:p-10 relative overflow-hidden">
+        <!-- Cute floating SVG decorations -->
+        <div class="absolute top-5 right-5 float-slow opacity-85 pointer-events-none" aria-hidden="true">
+          <svg width="42" height="42" viewBox="0 0 64 64" fill="none">
+            <path d="M32 10L6 23L32 36L58 23L32 10Z" fill="#a8c8f0" fill-opacity="0.35" stroke="#dcebfa" stroke-width="2"/>
+            <path d="M16 28V42C16 42 22 48 32 48C42 48 48 42 48 42V28" stroke="#dcebfa" stroke-width="2" stroke-linecap="round"/>
+            <path d="M54 25V41" stroke="#cbbbe9" stroke-width="2.5" stroke-linecap="round"/>
+            <circle cx="54" cy="43" r="3" fill="#cbbbe9"/>
+          </svg>
+        </div>
+        <div class="absolute bottom-6 right-8 float-delay opacity-65 pointer-events-none" aria-hidden="true">
+          <svg width="34" height="34" viewBox="0 0 48 48" fill="none">
+            <rect x="10" y="8" width="28" height="32" rx="4" fill="#cbbbe9" fill-opacity="0.25" stroke="#dcebfa" stroke-width="2"/>
+            <line x1="16" y1="18" x2="32" y2="18" stroke="#dcebfa" stroke-width="2" stroke-linecap="round"/>
+            <line x1="16" y1="25" x2="28" y2="25" stroke="#dcebfa" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </div>
+
+        <p class="text-xs uppercase tracking-[0.22em] text-lavender/90 mb-3">Second Year • Semester 4</p>
+        <h2 class="font-serif text-3xl sm:text-4xl font-semibold text-icy leading-snug mb-6 pr-10">
+          Your next chapter begins, Fiza! 🎓
+        </h2>
+
+        <!-- Interactive Mini Academic Milestone Card -->
+        <div class="glass-soft rounded-2xl p-4 sm:p-5 mb-7 flex items-center justify-between gap-4 border border-powder/25">
+          <div>
+            <p class="text-[11px] uppercase tracking-wider text-powder/80">Milestone Unlocked</p>
+            <p class="font-serif text-xl text-warmwhite mt-0.5">3rd Semester Complete ✨</p>
+            <p class="text-xs text-icy/75 mt-1">Next stop: 4th Semester • January 2027</p>
+          </div>
+          <button id="cheerBtn"
+            class="shrink-0 px-3.5 py-2 rounded-xl bg-powder/20 hover:bg-powder/30 border border-powder/35 text-xs font-semibold text-icy transition active:scale-95">
+            Cheer! 🎉
+          </button>
+        </div>
+        <p id="cheerNote" class="text-xs text-powder/90 text-right -mt-4 mb-5 opacity-0 transition-opacity duration-500">
+          So proud of you, always! 💙
+        </p>
+
+        <div class="space-y-4 text-warmwhite/90 text-[15.5px] sm:text-[16.5px] leading-[1.85] font-light">
+          <p>
+            Your fourth semester is waiting for you, and I just want you to know how proud I am of you.
+          </p>
+          <p>
+            I hope this semester brings you wonderful results, amazing experiences, good teachers, lovely people, and so many reasons to feel proud of yourself.
+          </p>
+          <p>
+            I hope every exam goes well, every difficult topic becomes easier, and every bit of effort you put into your studies brings you closer to the future you're working towards.
+          </p>
+          <p>
+            And please remember, you don't have to be perfect all the time. You don't have to have everything figured out. Take your time, breathe, learn, grow, and enjoy your journey.
+          </p>
+          <p>
+            I'll be cheering for you through every little achievement and every big milestone.
+          </p>
+          <p class="font-serif italic text-2xl text-icy pt-2">
+            You've got this, my girl. 💙
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 5: A promise — I'm always here -->
+    <section id="promise" class="reveal relative">
+      <!-- Soft glowing aura behind -->
+      <div class="absolute inset-0 flex items-center justify-center pointer-events-none">
+        <div class="w-72 h-72 sm:w-96 sm:h-96 rounded-full bg-gradient-to-tr from-powder/20 via-lavender/20 to-icy/10 blur-3xl promise-glow"></div>
+      </div>
+
+      <div class="glass-card rounded-3xl p-7 sm:p-11 relative text-center border-powder/30">
+        <div class="inline-flex items-center justify-center w-14 h-14 rounded-full bg-powder/15 border border-powder/30 mb-5 shadow-[0_0_25px_rgba(168,200,240,0.35)]">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="#a8c8f0" class="promise-glow">
+            <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+          </svg>
+        </div>
+
+        <p class="text-xs uppercase tracking-[0.22em] text-powder/80 mb-2">A Promise</p>
+        <h2 class="font-serif text-3xl sm:text-4xl font-semibold text-icy leading-snug mb-7">
+          One thing I want you to remember...
+        </h2>
+
+        <div class="space-y-4 text-warmwhite/92 text-[15.5px] sm:text-[16.5px] leading-[1.9] font-light max-w-lg mx-auto">
+          <p>Whatever this year brings, I want you to know that I'm here.</p>
+          <p>On your happiest days, I'll be here to celebrate with you.</p>
+          <p>On your difficult days, I'll be here to listen to you.</p>
+          <p>When you're tired, when things don't go as planned, when you feel overwhelmed, or when you simply don't feel like talking much, I'll still be here.</p>
+          <p class="text-icy font-normal">You never have to pretend to be okay around me.</p>
+          <p>I'll be here for as long as you want me by your side, and I'll keep choosing to be here, through the ordinary days and the extraordinary ones.</p>
+          <p>You don't have to go through everything alone, Fiza.</p>
+          <p class="font-serif italic text-2xl sm:text-3xl shimmer-text pt-3">
+            I've got you. Always. 💙
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 6: I'm genuinely sorry (Envelope Interaction) -->
+    <section id="apology" class="reveal">
+      <div class="text-center mb-6">
+        <p class="text-xs uppercase tracking-[0.22em] text-lavender/85 mb-2">From the Heart</p>
+        <h2 class="font-serif text-3xl sm:text-4xl font-semibold text-icy leading-snug">
+          Something I never want to leave unsaid...
+        </h2>
+        <p class="text-xs sm:text-sm text-icy/70 mt-2">
+          Tap the envelope below to gently open the letter.
+        </p>
+      </div>
+
+      <div class="envelope-container max-w-xl mx-auto">
+        <!-- Envelope Button -->
+        <button id="envelopeToggle" type="button"
+          class="w-full relative rounded-3xl overflow-hidden glass-card p-6 sm:p-8 text-center transition-all duration-500 hover:border-powder/40 focus:outline-none">
+          <div class="envelope-flap absolute top-0 left-0 right-0 h-16 pointer-events-none"
+            style="background: linear-gradient(180deg, rgba(168,200,240,0.22) 0%, transparent 100%); clip-path: polygon(0 0, 100% 0, 50% 100%);">
+          </div>
+          <div class="relative z-10 flex flex-col items-center gap-3 py-3">
+            <div id="waxSeal" class="w-14 h-14 rounded-full bg-gradient-to-br from-powder/60 to-lavender/60 border border-warmwhite/50 flex items-center justify-center text-2xl shadow-[0_0_24px_rgba(203,187,233,0.45)] transition-transform duration-300">
+              💌
+            </div>
+            <span id="envelopeLabel" class="font-serif text-xl sm:text-2xl text-icy">
+              Open this letter, Fiza
+            </span>
+            <span id="envelopeHint" class="text-xs text-powder/80 tracking-wide">
+              (tap to unfold)
+            </span>
+          </div>
+        </button>
+
+        <!-- Unfolding Handwritten Apology Letter -->
+        <div id="apologyLetter" class="letter-paper letter-hidden rounded-3xl px-7 sm:px-10 mt-4 border border-warmwhite/70">
+          <div class="py-8 sm:py-10 space-y-4 text-[15.5px] sm:text-[16.5px] leading-[1.85] font-sans">
+            <p class="font-hand text-3xl text-[#2d4172] mb-2">I'm sorry, Fiza.</p>
+
+            <p>I'm sorry for every single time I've hurt you, knowingly or unknowingly.</p>
+
+            <p>I'm sorry for the times my words might have upset you, for the moments when my actions didn't make you feel appreciated, and for every little or big thing I've done that made you feel bad.</p>
+
+            <p>I know that sometimes I say things without thinking, and sometimes I don't realise how something might make you feel.</p>
+
+            <p class="font-medium text-[#22325c]">But that doesn't mean your feelings matter any less.</p>
+
+            <p>I never want you to feel that your feelings aren't important to me. They are. You are.</p>
+
+            <p>I can't promise that I'll never make a mistake, but I can promise that I'll keep trying to understand you better, communicate better, and be more thoughtful with you.</p>
+
+            <p>You deserve kindness, patience, understanding, and love.</p>
+
+            <p class="font-medium text-[#22325c] pt-1">
+              And I'm genuinely sorry for every moment I fell short of giving you that.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 7: Little reminders for you (Interactive Flip Cards) -->
+    <section id="reminders" class="reveal">
+      <div class="text-center mb-8">
+        <p class="text-xs uppercase tracking-[0.22em] text-powder/80 mb-2">Keep These Close</p>
+        <h2 class="font-serif text-3xl sm:text-4xl font-semibold text-icy leading-snug">
+          For whenever you need a little reminder...
+        </h2>
+        <p class="text-xs sm:text-sm text-icy/70 mt-2">
+          Tap each card to flip it open ✨
+        </p>
+      </div>
+
+      <div id="remindersGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <!-- Cards generated cleanly via JS to keep HTML tidy -->
+      </div>
+    </section>
+
+    <!-- SECTION 8: Interactive Little Hug -->
+    <section id="hug" class="reveal">
+      <div class="glass-card rounded-3xl p-7 sm:p-10 text-center relative overflow-hidden">
+        <p class="text-xs uppercase tracking-[0.22em] text-powder/80 mb-2">Virtual Warmth</p>
+        <h2 class="font-serif text-3xl sm:text-4xl font-semibold text-icy leading-snug mb-3">
+          Okay, come here. You need a hug. 🫂
+        </h2>
+        <p class="text-sm text-icy/75 mb-6">
+          Tap the little plushie whenever you need a squeeze.
+        </p>
+
+        <!-- Clickable Cute Soft Blue Plushie SVG -->
+        <div class="flex justify-center my-2">
+          <button id="plushieBtn" type="button" aria-label="Click for a warm hug"
+            class="relative p-2 focus:outline-none cursor-pointer select-none transition-transform active:scale-95">
+            <svg id="plushieSvg" class="plushie-idle w-48 h-48 sm:w-56 sm:h-56 drop-shadow-[0_18px_35px_rgba(130,175,240,0.35)]" viewBox="0 0 220 220" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <!-- Soft aura -->
+              <circle cx="110" cy="118" r="82" fill="url(#plushGlow)" opacity="0.4"/>
+              <!-- Ears -->
+              <circle cx="62" cy="56" r="24" fill="#9cc3f5"/>
+              <circle cx="62" cy="56" r="13" fill="#dcebfa" opacity="0.65"/>
+              <circle cx="158" cy="56" r="24" fill="#9cc3f5"/>
+              <circle cx="158" cy="56" r="13" fill="#dcebfa" opacity="0.65"/>
+              <!-- Body -->
+              <ellipse cx="110" cy="148" rx="58" ry="52" fill="#a8c8f0"/>
+              <!-- Soft belly -->
+              <ellipse cx="110" cy="152" rx="36" ry="34" fill="#e6f1fc" opacity="0.85"/>
+              <!-- Little heart on belly -->
+              <path d="M110 162C110 162 99 154 99 147.5C99 144 101.8 141.5 105 141.5C107.2 141.5 109 142.8 110 144.4C111 142.8 112.8 141.5 115 141.5C118.2 141.5 121 144 121 147.5C121 154 110 162 110 162Z" fill="#b49be0" opacity="0.75"/>
+              <!-- Head -->
+              <ellipse cx="110" cy="96" rx="54" ry="46" fill="#a8c8f0"/>
+              <!-- Rosy soft lavender cheeks -->
+              <ellipse cx="76" cy="105" rx="10" ry="6" fill="#cbbbe9" opacity="0.75"/>
+              <ellipse cx="144" cy="105" rx="10" ry="6" fill="#cbbbe9" opacity="0.75"/>
+              <!-- Blinking eyes -->
+              <circle class="plushie-eye" cx="88" cy="92" r="5.5" fill="#182854"/>
+              <circle cx="86.5" cy="90" r="1.8" fill="#ffffff"/>
+              <circle class="plushie-eye" cx="132" cy="92" r="5.5" fill="#182854"/>
+              <circle cx="130.5" cy="90" r="1.8" fill="#ffffff"/>
+              <!-- Cute nose & smile -->
+              <ellipse cx="110" cy="102" rx="4.5" ry="3.2" fill="#2d447a"/>
+              <path d="M102 108C105 113 115 113 118 108" stroke="#182854" stroke-width="2.5" stroke-linecap="round"/>
+              <!-- Left Arm -->
+              <g class="arm-left">
+                <ellipse cx="48" cy="138" rx="16" ry="26" transform="rotate(28 48 138)" fill="#9cc3f5"/>
+              </g>
+              <!-- Right Arm -->
+              <g class="arm-right">
+                <ellipse cx="172" cy="138" rx="16" ry="26" transform="rotate(-28 172 138)" fill="#9cc3f5"/>
+              </g>
+              <!-- Feet -->
+              <ellipse cx="82" cy="194" rx="18" ry="12" fill="#9cc3f5"/>
+              <ellipse cx="138" cy="194" rx="18" ry="12" fill="#9cc3f5"/>
+
+              <defs>
+                <radialGradient id="plushGlow" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(110 118) rotate(90) scale(82)">
+                  <stop stop-color="#dcebfa"/>
+                  <stop offset="1" stop-color="#a8c8f0" stop-opacity="0"/>
+                </radialGradient>
+              </defs>
+            </svg>
+          </button>
+        </div>
+
+        <!-- Hug Message Display -->
+        <div class="min-h-[68px] flex flex-col items-center justify-center mt-2">
+          <p id="hugMessage" class="font-serif italic text-2xl sm:text-[26px] text-icy transition-all duration-500">
+            One very big hug, specially delivered to my Fiza. 💙
+          </p>
+          <p id="hugCounter" class="text-xs text-powder/75 mt-2 tracking-wide">
+            Tap for a hug anytime you want
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 9: Collection of wishes for 2027 -->
+    <section id="wishes" class="reveal">
+      <div class="text-center mb-8">
+        <p class="text-xs uppercase tracking-[0.22em] text-lavender/85 mb-2">Sealed For You</p>
+        <h2 class="font-serif text-3xl sm:text-4xl font-semibold text-icy leading-snug">
+          Things I'm wishing for you this year...
+        </h2>
+        <p class="text-xs sm:text-sm text-icy/70 mt-2">
+          Tap each glowing star to open your wish.
+        </p>
+      </div>
+
+      <div id="wishesGrid" class="grid grid-cols-2 sm:grid-cols-3 gap-3.5">
+        <!-- Interactive wishes rendered via JS -->
+      </div>
+    </section>
+
+    <!-- SECTION 10: Final Personal Letter -->
+    <section id="final-letter" class="reveal">
+      <div class="glass-card rounded-3xl p-7 sm:p-11 relative overflow-hidden border-icy/25">
+        <div class="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-transparent via-powder/70 to-transparent"></div>
+
+        <p class="text-xs uppercase tracking-[0.22em] text-powder/80 mb-3">A Final Note</p>
+        <h2 class="font-serif text-3xl sm:text-4xl font-semibold text-icy leading-snug mb-6">
+          One last thing, before you go...
+        </h2>
+
+        <div class="space-y-4 text-warmwhite/90 text-[15.5px] sm:text-[16.5px] leading-[1.88] font-light">
+          <p class="font-hand text-3xl text-icy mb-2">Fiza,</p>
+
+          <p>I don't know exactly what 2027 has planned for us, but I genuinely hope it's beautiful for you.</p>
+
+          <p>I hope I get to see you achieve the things you've been working towards. I hope I get to witness your happiness, celebrate your victories, listen to your random stories, laugh with you over the silliest things, and be there through all the little moments that make life special.</p>
+
+          <p>Thank you for being you.</p>
+
+          <p>Thank you for being a part of my life.</p>
+
+          <p>And if there's one thing I want you to carry into this new year, it's this:</p>
+
+          <p class="text-icy font-normal">
+            You are important. You are appreciated. You are loved. And you never have to doubt that you have someone cheering for you.
+          </p>
+
+          <p>Here's to your happiness, your dreams, your university journey, and all the beautiful things waiting for you.</p>
+
+          <p class="font-serif italic text-2xl sm:text-3xl shimmer-text pt-3">
+            Happy New Year, my Fiza. 💙
+          </p>
+
+          <p class="font-hand text-2xl text-powder pt-1">
+            With lots and lots of love.
+          </p>
+        </div>
+
+        <!-- Gentle Celebration Button -->
+        <div class="mt-9 text-center">
+          <button id="celebrateBtn"
+            class="inline-flex items-center gap-2 px-7 py-3.5 rounded-full bg-gradient-to-r from-powder/25 via-lavender/30 to-powder/25 border border-icy/35 text-sm font-medium text-warmwhite shadow-[0_0_25px_rgba(168,200,240,0.3)] hover:scale-[1.03] active:scale-95 transition">
+            <span>Send a little New Year sparkle</span>
+            <span>✨</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bottom Signature Line -->
+    <footer class="text-center pt-6 pb-8 reveal space-y-3">
+      <p class="font-serif italic text-xl sm:text-2xl text-icy/95 leading-relaxed">
+        2027 looks a little more beautiful because you're in it. 💙
+      </p>
+      <div class="text-xs text-powder/60 tracking-widest uppercase">
+        Made with love for Fiza
+      </div>
+    </footer>
+
+  </main>
+
+  <script>
+    // =========================================================================
+    // 1. Optional Soft Ambient Chime (Web Audio API - No External URLs)
+    // =========================================================================
+    let audioCtx = null;
+    let soundEnabled = false;
+    const soundToggle = document.getElementById('soundToggle');
+    const soundIcon = document.getElementById('soundIcon');
+    const soundLabel = document.getElementById('soundLabel');
+
+    function playSoftChime(freq = 523.25, duration = 1.2) {
+      if (!soundEnabled) return;
+      try {
+        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+        gain.gain.setValueAtTime(0.001, audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.06, audioCtx.currentTime + 0.08);
+        gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + duration);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start();
+        osc.stop(audioCtx.currentTime + duration);
+      } catch (e) { /* Ignore audio errors gracefully */ }
+    }
+
+    soundToggle.addEventListener('click', () => {
+      soundEnabled = !soundEnabled;
+      soundIcon.textContent = soundEnabled ? '🎵' : '🔇';
+      soundLabel.textContent = soundEnabled ? 'Soft chime on' : 'Soft chime off';
+      if (soundEnabled) playSoftChime(587.33, 1.4);
+    });
+
+    // =========================================================================
+    // 2. Ambient Starfield & Floating Hearts Canvas
+    // =========================================================================
+    const ambientCanvas = document.getElementById('ambientCanvas');
+    const actx = ambientCanvas.getContext('2d');
+    let stars = [];
+
+    function resizeCanvases() {
+      ambientCanvas.width = window.innerWidth;
+      ambientCanvas.height = window.innerHeight;
+      celebrationCanvas.width = window.innerWidth;
+      celebrationCanvas.height = window.innerHeight;
+      initStars();
+    }
+
+    function initStars() {
+      const count = Math.min(95, Math.floor((ambientCanvas.width * ambientCanvas.height) / 14000));
+      stars = Array.from({ length: count }, () => ({
+        x: Math.random() * ambientCanvas.width,
+        y: Math.random() * ambientCanvas.height,
+        r: Math.random() * 1.6 + 0.4,
+        alpha: Math.random() * 0.7 + 0.2,
+        speed: Math.random() * 0.18 + 0.05,
+        phase: Math.random() * Math.PI * 2,
+        tint: Math.random() > 0.35 ? '220,235,250' : '203,187,233'
+      }));
+    }
+
+    function animateAmbient(t) {
+      actx.clearRect(0, 0, ambientCanvas.width, ambientCanvas.height);
+      stars.forEach(s => {
+        s.y -= s.speed;
+        if (s.y < -4) {
+          s.y = ambientCanvas.height + 4;
+          s.x = Math.random() * ambientCanvas.width;
+        }
+        const twinkle = 0.55 + 0.45 * Math.sin(t * 0.0018 + s.phase);
+        actx.beginPath();
+        actx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+        actx.fillStyle = `rgba(${s.tint}, ${s.alpha * twinkle})`;
+        actx.fill();
+      });
+      requestAnimationFrame(animateAmbient);
+    }
+
+    // =========================================================================
+    // 3. Cinematic Opening Sequence
+    // =========================================================================
+    const opening = document.getElementById('opening');
+    const mainContent = document.getElementById('mainContent');
+    const enterBtn = document.getElementById('enterBtn');
+
+    function startOpeningSequence() {
+      setTimeout(() => document.getElementById('line1').classList.add('show'), 400);
+      setTimeout(() => document.getElementById('line2').classList.add('show'), 1800);
+      setTimeout(() => document.getElementById('line3').classList.add('show'), 3200);
+      setTimeout(() => document.getElementById('enterBtnWrap').classList.add('show'), 4200);
+    }
+
+    enterBtn.addEventListener('click', () => {
+      playSoftChime(523.25, 1.5);
+      opening.style.opacity = '0';
+      opening.style.transform = 'scale(1.04)';
+      opening.style.pointerEvents = 'none';
+      mainContent.style.opacity = '1';
+      setTimeout(() => {
+        opening.style.display = 'none';
+        triggerCelebration(45);
+      }, 900);
+    });
+
+    // =========================================================================
+    // 4. Scroll Reveal & Progress Indicator
+    // =========================================================================
+    const scrollProgress = document.getElementById('scrollProgress');
+    const progressPill = document.getElementById('progressPill');
+    const progressText = document.getElementById('progressText');
+
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, { threshold: 0.12 });
+
+    document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+    window.addEventListener('scroll', () => {
+      const scrollTop = window.scrollY;
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const pct = docHeight > 0 ? Math.min(100, Math.round((scrollTop / docHeight) * 100)) : 0;
+      scrollProgress.style.width = `${pct}%`;
+      if (scrollTop > 120) {
+        progressPill.style.opacity = '1';
+        progressText.textContent = pct >= 96 ? 'You reached the end 💙' : `${pct}% explored`;
+      } else {
+        progressPill.style.opacity = '0';
+      }
+    }, { passive: true });
+
+    // =========================================================================
+    // 5. University Cheer Button
+    // =========================================================================
+    document.getElementById('cheerBtn').addEventListener('click', (e) => {
+      playSoftChime(659.25, 1.0);
+      spawnFloatingHearts(e.clientX, e.clientY, 7);
+      const note = document.getElementById('cheerNote');
+      note.style.opacity = '1';
+    });
+
+    // =========================================================================
+    // 6. Envelope Apology Interaction
+    // =========================================================================
+    const envelopeToggle = document.getElementById('envelopeToggle');
+    const apologyLetter = document.getElementById('apologyLetter');
+    const envelopeLabel = document.getElementById('envelopeLabel');
+    const envelopeHint = document.getElementById('envelopeHint');
+    let letterOpen = false;
+
+    envelopeToggle.addEventListener('click', () => {
+      letterOpen = !letterOpen;
+      playSoftChime(letterOpen ? 440 : 392, 1.2);
+      envelopeToggle.classList.toggle('envelope-open', letterOpen);
+      apologyLetter.classList.toggle('letter-hidden', !letterOpen);
+      apologyLetter.classList.toggle('letter-visible', letterOpen);
+      envelopeLabel.textContent = letterOpen ? 'Thank you for reading this 💙' : 'Open this letter, Fiza';
+      envelopeHint.textContent = letterOpen ? '(tap to fold back)' : '(tap to unfold)';
+    });
+
+    // =========================================================================
+    // 7. Little Reminders Flip Cards (Exact Messages)
+    // =========================================================================
+    const reminders = [
+      "You're doing better than you think.",
+      "You don't have to figure everything out today.",
+      "Your efforts matter, even when nobody sees them.",
+      "You deserve to be happy.",
+      "It's okay to rest.",
+      "I'm proud of you, even for the little things.",
+      "You are so much more capable than you realise.",
+      "And most importantly, you are loved."
+    ];
+
+    const remindersGrid = document.getElementById('remindersGrid');
+    reminders.forEach((msg, i) => {
+      const card = document.createElement('div');
+      card.className = 'flip-card';
+      card.innerHTML = `
+        <div class="flip-inner">
+          <div class="flip-front glass-card">
+            <span class="text-2xl mb-2">${i === reminders.length - 1 ? '💙' : '✦'}</span>
+            <span class="text-xs uppercase tracking-[0.2em] text-powder/80">Reminder ${i + 1}</span>
+            <span class="text-[11px] text-icy/55 mt-1.5">Tap to open</span>
+          </div>
+          <div class="flip-back">
+            <p class="font-serif text-lg sm:text-[19px] text-warmwhite leading-snug">${msg}</p>
+          </div>
+        </div>
+      `;
+      card.addEventListener('click', () => {
+        card.classList.toggle('flipped');
+        playSoftChime(493.88 + i * 25, 0.8);
+      });
+      remindersGrid.appendChild(card);
+    });
+
+    // =========================================================================
+    // 8. Interactive Plushie Hug
+    // =========================================================================
+    const plushieBtn = document.getElementById('plushieBtn');
+    const plushieSvg = document.getElementById('plushieSvg');
+    const hugMessage = document.getElementById('hugMessage');
+    const hugCounter = document.getElementById('hugCounter');
+
+    const hugLines = [
+      "One very big hug, specially delivered to my Fiza. 💙",
+      "Another hug because one is never enough.",
+      "You're safe here.",
+      "Everything doesn't have to be okay right now.",
+      "Take a deep breath. I've got you."
+    ];
+    let hugIndex = 0;
+    let hugCount = 0;
+
+    function spawnFloatingHearts(x, y, amount = 8) {
+      const emojis = ['💙', '🤍', '✨', '💜', '💙'];
+      for (let i = 0; i < amount; i++) {
+        const el = document.createElement('span');
+        el.className = 'floating-heart';
+        el.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+        el.style.left = `${x + (Math.random() - 0.5) * 90}px`;
+        el.style.top = `${y + (Math.random() - 0.5) * 40}px`;
+        el.style.fontSize = `${16 + Math.random() * 14}px`;
+        el.style.setProperty('--dx', `${(Math.random() - 0.5) * 80}px`);
+        document.body.appendChild(el);
+        setTimeout(() => el.remove(), 1900);
+      }
+    }
+
+    plushieBtn.addEventListener('click', (e) => {
+      hugCount++;
+      playSoftChime(523.25, 1.1);
+      // Restart hug animation cleanly
+      plushieSvg.classList.remove('plushie-hugging');
+      void plushieSvg.offsetWidth;
+      plushieSvg.classList.add('plushie-hugging');
+      setTimeout(() => plushieSvg.classList.remove('plushie-hugging'), 900);
+
+      const rect = plushieBtn.getBoundingClientRect();
+      spawnFloatingHearts(rect.left + rect.width / 2, rect.top + rect.height / 2, 10);
+
+      hugMessage.style.opacity = '0';
+      setTimeout(() => {
+        hugMessage.textContent = hugLines[hugIndex % hugLines.length];
+        hugMessage.style.opacity = '1';
+        hugIndex++;
+      }, 220);
+
+      hugCounter.textContent = `${hugCount} warm ${hugCount === 1 ? 'hug' : 'hugs'} delivered 💙`;
+    });
+
+    // =========================================================================
+    // 9. Wishes for 2027 Grid (Exact Wishes)
+    // =========================================================================
+    const wishes = [
+      "Endless happiness.",
+      "Peace of mind.",
+      "Beautiful friendships.",
+      "Academic success.",
+      "Confidence in yourself.",
+      "New experiences.",
+      "Unexpected opportunities.",
+      "Good health and peaceful days.",
+      "Lots of laughter.",
+      "Dreams coming closer.",
+      "More reasons to smile.",
+      "And a year full of beautiful memories."
+    ];
+
+    const wishesGrid = document.getElementById('wishesGrid');
+    wishes.forEach((wish, i) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'wish-bubble glass-soft rounded-2xl p-4 min-h-[108px] flex flex-col items-center justify-center text-center hover:border-powder/40 active:scale-95 focus:outline-none';
+      btn.innerHTML = `
+        <span class="text-xl mb-1.5 wish-icon">⭐</span>
+        <span class="text-[11px] uppercase tracking-wider text-powder/75 wish-text">Wish ${i + 1}</span>
+      `;
+      let opened = false;
+      btn.addEventListener('click', (e) => {
+        opened = !opened;
+        btn.classList.toggle('opened', opened);
+        playSoftChime(554.37 + (i % 5) * 35, 0.9);
+        const icon = btn.querySelector('.wish-icon');
+        const text = btn.querySelector('.wish-text');
+        if (opened) {
+          icon.textContent = '💙';
+          text.className = 'font-serif text-[15px] sm:text-base text-warmwhite leading-snug wish-text';
+          text.textContent = wish;
+          spawnFloatingHearts(e.clientX, e.clientY, 3);
+        } else {
+          icon.textContent = '⭐';
+          text.className = 'text-[11px] uppercase tracking-wider text-powder/75 wish-text';
+          text.textContent = `Wish ${i + 1}`;
+        }
+      });
+      wishesGrid.appendChild(btn);
+    });
+
+    // =========================================================================
+    // 10. Final Celebration Confetti & Hearts Canvas
+    // =========================================================================
+    const celebrationCanvas = document.getElementById('celebrationCanvas');
+    const cctx = celebrationCanvas.getContext('2d');
+    let particles = [];
+
+    function triggerCelebration(count = 90) {
+      const colors = ['#a8c8f0', '#dcebfa', '#cbbbe9', '#f7f8fc', '#8cb6ec'];
+      for (let i = 0; i < count; i++) {
+        particles.push({
+          x: Math.random() * celebrationCanvas.width,
+          y: -15 - Math.random() * 140,
+          vx: (Math.random() - 0.5) * 2.4,
+          vy: Math.random() * 2.4 + 1.4,
+          size: Math.random() * 5.5 + 3,
+          color: colors[Math.floor(Math.random() * colors.length)],
+          rot: Math.random() * Math.PI * 2,
+          vrot: (Math.random() - 0.5) * 0.08,
+          alpha: 1
+        });
+      }
+    }
+
+    function animateCelebration() {
+      cctx.clearRect(0, 0, celebrationCanvas.width, celebrationCanvas.height);
+      particles = particles.filter(p => p.alpha > 0.02 && p.y < celebrationCanvas.height + 20);
+      particles.forEach(p => {
+        p.x += p.vx;
+        p.y += p.vy;
+        p.rot += p.vrot;
+        if (p.y > celebrationCanvas.height * 0.72) p.alpha -= 0.015;
+        cctx.save();
+        cctx.translate(p.x, p.y);
+        cctx.rotate(p.rot);
+        cctx.globalAlpha = p.alpha;
+        cctx.fillStyle = p.color;
+        cctx.beginPath();
+        cctx.roundRect(-p.size / 2, -p.size / 2, p.size, p.size * 0.65, 2);
+        cctx.fill();
+        cctx.restore();
+      });
+      requestAnimationFrame(animateCelebration);
+    }
+
+    document.getElementById('celebrateBtn').addEventListener('click', (e) => {
+      playSoftChime(659.25, 1.5);
+      triggerCelebration(110);
+      spawnFloatingHearts(e.clientX, e.clientY, 12);
+    });
+
+    // Subtle sparkle on mouse move / touch tap
+    let lastSparkle = 0;
+    document.addEventListener('pointermove', (e) => {
+      if (e.pointerType !== 'mouse') return;
+      const now = Date.now();
+      if (now - lastSparkle < 140) return;
+      lastSparkle = now;
+      const s = document.createElement('span');
+      s.className = 'cursor-sparkle';
+      s.textContent = Math.random() > 0.5 ? '✦' : '·';
+      s.style.left = `${e.clientX}px`;
+      s.style.top = `${e.clientY}px`;
+      s.style.color = Math.random() > 0.4 ? '#dcebfa' : '#cbbbe9';
+      document.body.appendChild(s);
+      setTimeout(() => s.remove(), 950);
+    }, { passive: true });
+
+    // Initialize everything on load
+    window.addEventListener('resize', resizeCanvases);
+    window.onload = function () {
+      resizeCanvases();
+      animateAmbient(0);
+      animateCelebration();
+      startOpeningSequence();
+    };
+  </script>
+<script>
+// Script for the starter page. It does nothing if the button isn't there.
+const button = document.getElementById('greet');
+const message = document.getElementById('message');
+let clicks = 0;
+
+if (button && message) {
+  button.addEventListener('click', () => {
+    clicks += 1;
+    message.textContent = `Hello! You clicked ${clicks} time${clicks === 1 ? '' : 's'}.`;
+    console.log('Button clicked', clicks);
+  });
+}
+
+</script>
+</body>
+</html>
